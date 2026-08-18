@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        /* ---------------- BODY ---------------- */
+        body {
+            font-family: Arial;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+        }
+
+        /* ---------------- CONTAINER ---------------- */
+        .container {
+            margin-top: 80px;
+        }
+
+        /* ---------------- INPUTS ---------------- */
+        input, select, textarea {
+            padding: 10px;
+            margin: 10px;
+            width: 300px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        textarea {
+            height: 80px;
+            resize: none;
+        }
+
+        /* ---------------- BUTTON ---------------- */
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* ---------------- LINKS ---------------- */
+        a {
+            color: #00ffcc;
+            display: block;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* ---------------- LOADER ---------------- */
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        /* ---------------- SPINNER ---------------- */
+        .spinner {
+            border: 6px solid #ccc;
+            border-top: 6px solid #00ffcc;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        /* ---------------- ANIMATION ---------------- */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+    <div class="spinner"></div>
+    <p>AI is analyzing resumes...</p>
+</div>
+
+<div class="container">
+
+    <h1>AI Resume Screening Dashboard</h1>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
+
+        <!-- JOB ROLE -->
+        <select name="job_role" required>
+            <option value="">Select Job Role</option>
+            <option value="developer">Software Developer</option>
+            <option value="data">Data Analyst</option>
+            <option value="ai">AI Engineer</option>
+            <option value="web">Web Developer</option>
+        </select>
+
+        <br>
+
+        <!-- JOB DESCRIPTION -->
+        <textarea name="jobdesc" placeholder="Enter Job Description (Optional)"></textarea>
+
+        <br>
+
+        <!-- FILE UPLOAD -->
+        <input type="file" name="resume" multiple required>
+
+        <br>
+
+        <button type="submit">Upload & Analyze</button>
+
+    </form>
+
+    <a href="/results">View Results</a>
+    <a href="/logout">Logout</a>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function showLoader() {
+    document.getElementById("loader").style.display = "flex";
+}
+</script>
+
+</body>
+
+</html>

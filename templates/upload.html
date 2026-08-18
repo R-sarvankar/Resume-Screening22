@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Upload Resume</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(120deg,#89f7fe,#66a6ff);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:white;
+padding:40px;
+border-radius:10px;
+text-align:center;
+box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+}
+
+input{
+margin:20px;
+}
+
+button{
+padding:10px 20px;
+background:#007bff;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Upload Resume</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<input type="file" name="resume" required>
+
+<br>
+
+<button type="submit">Upload & Analyze</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

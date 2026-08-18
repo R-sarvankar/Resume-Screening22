@@ -1,0 +1,44 @@
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+color:white;
+}
+
+.sidebar{
+position:fixed;
+width:220px;
+height:100%;
+background:#111;
+padding:20px;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:10px;
+text-decoration:none;
+margin-top:10px;
+}
+
+.sidebar a:hover{
+background:#007bff;
+}
+
+.main{
+margin-left:240px;
+padding:40px;
+}
+
+button{
+background:#007bff;
+border:none;
+padding:10px 20px;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}

@@ -1,0 +1,4 @@
+We are hiring a Python Developer with knowledge of Machine Learning and NLP.
+Required skills: Python, Flask, SQL, Machine Learning, NLP, scikit-learn.
+Preferred: AWS, Docker, Git.
+Experience: 0-2 years.

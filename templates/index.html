@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Resume</title>
+</head>
+
+<body>
+
+<h2>Upload Resume</h2>
+
+<a href="/dashboard">Dashboard</a>
+<br><br>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+<input type="text" name="name" placeholder="Candidate Name" required>
+<br><br>
+
+<input type="email" name="email" placeholder="Candidate Email" required>
+<br><br>
+
+<input type="file" name="resume" required>
+<br><br>
+
+<button type="submit">Upload Resume</button>
+
+</form>
+
+</body>
+</html>

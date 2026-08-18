@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Screening Results</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2{
+            text-align: center;
+            color: #333;
+        }
+
+        .top-buttons{
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn{
+            display: inline-block;
+            padding: 10px 18px;
+            margin: 5px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover{
+            background: #0056b3;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        th{
+            background: #007bff;
+            color: white;
+            padding: 12px;
+        }
+
+        td{
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        tr:nth-child(even){
+            background: #f9f9f9;
+        }
+
+        .delete-btn{
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .delete-btn:hover{
+            color: darkred;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h2>AI Resume Screening Results</h2>
+
+    <div class="top-buttons">
+
+        <a href="/dashboard" class="btn">
+            Dashboard
+        </a>
+
+        <a href="/download" class="btn">
+            Download CSV
+        </a>
+
+        <a href="/admin" class="btn">
+            Admin Dashboard
+        </a>
+
+        <a href="/logout" class="btn">
+            Logout
+        </a>
+
+    </div>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Score</th>
+            <th>Skills</th>
+            <th>Job Role</th>
+            <th>Action</th>
+        </tr>
+
+        {% for c in candidates %}
+
+        <tr>
+
+            <td>{{ c.id }}</td>
+
+            <td>{{ c.email }}</td>
+
+            <td>{{ c.score }}%</td>
+
+            <td>{{ c.skills }}</td>
+
+            <td>{{ c.job_role }}</td>
+
+            <td>
+                <a class="delete-btn"
+                   href="/delete/{{ c.id }}">
+                   Delete
+                </a>
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
